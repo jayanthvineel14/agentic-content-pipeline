@@ -1,0 +1,15 @@
+[package]
+name = "page-audit"
+version = "1.0.0"
+edition = "2021"
+description = "Fast static HTML audit for SEO and accessibility basics, used as a CI gate on exported pages."
+license = "MIT"
+
+[dependencies]
+scraper = "0.20"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
