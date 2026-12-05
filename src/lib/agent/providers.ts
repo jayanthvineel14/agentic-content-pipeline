@@ -13,7 +13,7 @@ export class OpenAIProvider implements Provider {
   name = "openai";
   constructor(
     private apiKey: string,
-    private model = process.env.OPENAI_MODEL ?? "gpt-4o-mini",
+    private model = process.env.OPENAI_MODEL ?? "gpt-5.4-mini",
   ) {}
 
   async generate(system: string, user: string, jsonSchema: object): Promise<unknown> {
@@ -22,7 +22,6 @@ export class OpenAIProvider implements Provider {
       headers: { Authorization: `Bearer ${this.apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         model: this.model,
-        temperature: 0.4,
         messages: [
           { role: "system", content: system },
           { role: "user", content: user },
@@ -41,14 +40,14 @@ export class AnthropicProvider implements Provider {
   name = "anthropic";
   constructor(
     private apiKey: string,
-    private model = process.env.ANTHROPIC_MODEL ?? "claude-sonnet-4-5",
+    private model = process.env.ANTHROPIC_MODEL ?? "claude-sonnet-5-5",
   ) {}
 
   /** Forces structured output by requiring a single tool call whose input is the page. */
   async generate(system: string, user: string, jsonSchema: object): Promise<unknown> {
     const res = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
-      headers: { "x-api-key": this.apiKey, "anthropic-version": "2023-06-01", "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${this.apiKey}`, "anthropic-version": "2026-10-21", "Content-Type": "application/json" },
       body: JSON.stringify({
         model: this.model,
         max_tokens: 4000,
