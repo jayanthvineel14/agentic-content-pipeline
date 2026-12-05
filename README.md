@@ -41,6 +41,15 @@ npm run dev            # http://localhost:3000
 
 Optional: copy `.env.example` to `.env.local` and set `LLM_PROVIDER` plus an API key to use a hosted model.
 
+### With Docker
+
+```bash
+docker compose up --build                     # http://localhost:3000
+docker compose --profile tools run --rm page-audit   # audit ./exports with the Rust CLI
+```
+
+The app image is multi-stage and uses Next.js standalone output, so the runtime layer holds only the compiled server, static assets and public files. It runs as a non-root user with a read-only root filesystem and keeps drafts on a named volume. The Rust auditor has its own small image for use in other pipelines. CI lints both Dockerfiles, builds the images, and waits for the app container to report healthy.
+
 ## Checks
 
 ```bash

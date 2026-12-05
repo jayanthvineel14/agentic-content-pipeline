@@ -1,0 +1,35 @@
+services:
+  web:
+    build:
+      context: .
+    image: agentic-content-pipeline:local
+    ports:
+      - "3000:3000"
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - drafts:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/drafts').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  page-audit:
+    build:
+      context: tools/page-audit
+    image: page-audit:local
+    profiles: ["tools"]
+    volumes:
+      - ./exports:/pages:ro
+    command: ["/pages"]
+
+volumes:
+  drafts:
