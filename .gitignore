@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+exports/
+data/*.json
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+tools/page-audit/target/
