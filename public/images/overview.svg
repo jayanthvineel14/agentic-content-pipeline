@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="t">
+  <title id="t">Four steps: plan, draft, check, publish</title>
+  <rect width="1200" height="630" fill="#eef3f8"/>
+  <g font-family="system-ui, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#17212b">
+    <g fill="#ffffff" stroke="#0a66c2" stroke-width="4">
+      <rect x="70" y="235" width="220" height="160" rx="18"/>
+      <rect x="350" y="235" width="220" height="160" rx="18"/>
+      <rect x="630" y="235" width="220" height="160" rx="18"/>
+      <rect x="910" y="235" width="220" height="160" rx="18" fill="#0a66c2"/>
+    </g>
+    <text x="180" y="327">Plan</text>
+    <text x="460" y="327">Draft</text>
+    <text x="740" y="327">Check</text>
+    <text x="1020" y="327" fill="#ffffff">Publish</text>
+    <g stroke="#0a66c2" stroke-width="6" fill="none" stroke-linecap="round">
+      <path d="M296 315h48M576 315h48M856 315h48"/>
+    </g>
+  </g>
+</svg>
